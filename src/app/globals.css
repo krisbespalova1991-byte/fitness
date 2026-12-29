@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ground: #2b2d30;
+  --color-surface: #37393d;
+  --color-line: #505358;
+  --color-ink: #f6f5f3;
+  --color-muted: #c3c5c8;
+  --color-accent: #ff7f1f;
+  --color-accent-soft: #ff9a4a;
+  --font-sans: var(--font-golos), system-ui, sans-serif;
+  --font-display: var(--font-sofia), "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-ground font-sans text-[17px] leading-relaxed text-ink antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 48px);
+}
+
+@utility title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.75rem, 6vw, 4.25rem);
+  line-height: 0.98;
+}
+
+/* Появление при прокрутке */
+[data-reveal] {
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* Вопросы и ответы */
+details {
+  interpolate-size: allow-keywords;
+}
+details::details-content {
+  height: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    height 0.35s ease,
+    opacity 0.35s ease,
+    content-visibility 0.35s allow-discrete;
+}
+details[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.plate-spin {
+  transform-origin: 300px 300px;
+  animation: spin 90s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .plate-spin {
+    animation: none;
+  }
+  details::details-content {
+    transition: none;
+  }
+}
